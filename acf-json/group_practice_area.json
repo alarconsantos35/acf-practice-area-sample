@@ -1,0 +1,103 @@
+{
+    "key": "group_practice_area",
+    "title": "Practice Area",
+    "fields": [
+        {
+            "key": "field_pa_hero_title",
+            "label": "Hero title",
+            "name": "pa_hero_title",
+            "type": "text",
+            "instructions": "Leave empty to use the page title.",
+            "maxlength": 90
+        },
+        {
+            "key": "field_pa_hero_intro",
+            "label": "Hero intro",
+            "name": "pa_hero_intro",
+            "type": "wysiwyg",
+            "tabs": "visual",
+            "toolbar": "basic",
+            "media_upload": 0
+        },
+        {
+            "key": "field_pa_hero_image",
+            "label": "Hero image",
+            "name": "pa_hero_image",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "instructions": "Add alt text in the media library."
+        },
+        {
+            "key": "field_pa_services",
+            "label": "Services",
+            "name": "pa_services",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 9,
+            "button_label": "Add service",
+            "sub_fields": [
+                {
+                    "key": "field_pa_service_title",
+                    "label": "Title",
+                    "name": "service_title",
+                    "type": "text",
+                    "required": 1
+                },
+                {
+                    "key": "field_pa_service_text",
+                    "label": "Short description",
+                    "name": "service_text",
+                    "type": "textarea",
+                    "rows": 3,
+                    "maxlength": 220
+                },
+                {
+                    "key": "field_pa_service_link",
+                    "label": "Link",
+                    "name": "service_link",
+                    "type": "link",
+                    "return_format": "array"
+                }
+            ]
+        },
+        {
+            "key": "field_pa_cta",
+            "label": "Call to action",
+            "name": "pa_cta",
+            "type": "group",
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_pa_cta_label",
+                    "label": "Button label",
+                    "name": "label",
+                    "type": "text",
+                    "default_value": "Get a free consultation"
+                },
+                {
+                    "key": "field_pa_cta_link",
+                    "label": "Button link",
+                    "name": "link",
+                    "type": "link",
+                    "return_format": "array"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-templates/template-practice-area.php"
+            }
+        ]
+    ],
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "active": true,
+    "modified": 1766275200
+}

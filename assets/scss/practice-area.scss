@@ -1,0 +1,103 @@
+// Practice Area template – mobile-first styles.
+
+$color-primary: #0b3d6e;
+$color-accent:  #f2b705;
+$color-text:    #1f2933;
+$radius:        12px;
+$bp-md:         768px;
+$bp-lg:         1024px;
+
+.practice-area {
+  color: $color-text;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+// Hero: stacked on mobile, two columns on desktop.
+.pa-hero {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &__title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    color: $color-primary;
+    margin: 0 0 1rem;
+  }
+
+  &__img {
+    width: 100%;
+    height: auto;
+    border-radius: $radius;
+  }
+}
+
+// Services: 1 / 2 / 3 columns.
+.pa-services {
+  margin-top: 3rem;
+
+  &__title {
+    color: $color-primary;
+  }
+
+  &__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+
+    @media (min-width: $bp-md) { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: $bp-lg) { grid-template-columns: repeat(3, 1fr); }
+  }
+}
+
+.pa-card {
+  border: 1px solid #d9e2ec;
+  border-radius: $radius;
+  padding: 1.25rem;
+
+  &__title { margin: 0 0 .5rem; font-size: 1.15rem; }
+
+  &__link {
+    color: $color-primary;
+    font-weight: 600;
+
+    &:focus-visible {
+      outline: 3px solid $color-accent;
+      outline-offset: 2px;
+    }
+  }
+}
+
+// CTA: full width on mobile, 44px+ tap target.
+.pa-cta {
+  margin-top: 3rem;
+  text-align: center;
+
+  &__button {
+    display: inline-block;
+    width: 100%;
+    max-width: 360px;
+    min-height: 44px;
+    padding: .875rem 1.5rem;
+    background: $color-accent;
+    color: $color-text;
+    font-weight: 700;
+    border-radius: $radius;
+    text-decoration: none;
+
+    &:hover { filter: brightness(.95); }
+
+    &:focus-visible {
+      outline: 3px solid $color-primary;
+      outline-offset: 3px;
+    }
+  }
+}
